@@ -124,7 +124,7 @@ export default function Navbar({ onOpenCreateModal }) {
                 STUDIO DISPATCH
               </span>
               {isLiveDb ? (
-                <span style={{ 
+                <span className="db-nav-status-badge" style={{ 
                   background: '#ECFDF5', 
                   color: '#065F46', 
                   border: '1px solid #10B981', 
@@ -140,7 +140,7 @@ export default function Navbar({ onOpenCreateModal }) {
                   Live EU
                 </span>
               ) : (
-                <span style={{ 
+                <span className="db-nav-status-badge" style={{ 
                   background: '#FFE500', 
                   color: '#111111', 
                   border: '1px solid #111', 
@@ -169,7 +169,7 @@ export default function Navbar({ onOpenCreateModal }) {
           </button>
 
           {currentFreelancer ? (
-            <div style={{ position: 'relative', flex: 1 }} ref={dropdownRef}>
+            <div className="db-nav-dropdown-wrap" ref={dropdownRef}>
               <button
                 id="nav-client-portal-tab"
                 type="button"
@@ -178,12 +178,12 @@ export default function Navbar({ onOpenCreateModal }) {
                 aria-haspopup="true"
                 aria-label="Select project for client preview"
                 className={`db-nav-tab ${currentView === 'client-portal' ? 'is-active' : ''}`}
-                style={{ width: '100%', justifyContent: 'space-between' }}
+                style={{ width: '100%', justifyContent: 'space-between', minWidth: 0 }}
                 title="Click to select a project for client preview"
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                  <Eye size={13} aria-hidden="true" />
-                  <span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minWidth: 0, overflow: 'hidden' }}>
+                  <Eye size={13} aria-hidden="true" style={{ flexShrink: 0 }} />
+                  <span className="truncate">
                     {currentView === 'client-portal' && currentPortalProject 
                       ? `PREVIEW: ${currentPortalProject.title.length > 14 ? currentPortalProject.title.slice(0, 13) + '...' : currentPortalProject.title}` 
                       : 'CLIENT VIEW'}
@@ -357,7 +357,7 @@ export default function Navbar({ onOpenCreateModal }) {
           </button>
 
           {currentFreelancer ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="db-nav-actions-group">
 
               {/* User profile pill */}
               <div 
@@ -415,6 +415,7 @@ export default function Navbar({ onOpenCreateModal }) {
                 {/* Google user badge */}
                 {currentFreelancer.authProvider === 'google' ? (
                   <span
+                    className="db-nav-auth-badge"
                     title="Signed in with Google"
                     style={{
                       background: '#f8fafc',
@@ -433,6 +434,7 @@ export default function Navbar({ onOpenCreateModal }) {
                 ) : currentFreelancer.pin ? (
                   <button
                     type="button"
+                    className="db-nav-auth-badge"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleCopyMyPin();
@@ -461,6 +463,7 @@ export default function Navbar({ onOpenCreateModal }) {
                 ) : null}
 
                 <span 
+                  className="db-nav-settings-icon"
                   style={{ 
                     display: 'inline-flex', 
                     alignItems: 'center', 
@@ -501,7 +504,7 @@ export default function Navbar({ onOpenCreateModal }) {
 
             </div>
           ) : (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="db-nav-actions-group">
               <button
                 id="btn-nav-login"
                 type="button"

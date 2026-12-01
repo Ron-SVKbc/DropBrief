@@ -743,7 +743,7 @@ export default function AuthModal() {
                 </button>
 
                 {/* Actions Row */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingTop: '4px' }}>
                   <button
                     type="button"
                     onClick={() => {

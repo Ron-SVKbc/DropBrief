@@ -107,21 +107,21 @@ export default function EmailPreviewModal() {
 
   return (
     <div 
-      className="modal-overlay"
-      style={{ zIndex: 110, padding: '16px' }}
+      className="modal-overlay email-preview-overlay"
+      style={{ zIndex: 110 }}
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
       <div 
-        className="auth-modal-card animate-fade-in"
+        className="auth-modal-card animate-fade-in email-preview-window"
         role="dialog"
         aria-modal="true"
         aria-labelledby="email-preview-modal-title"
         style={{
           width: '100%',
           maxWidth: '700px',
-          maxHeight: '94vh',
+          maxHeight: '94dvh',
           display: 'flex',
           flexDirection: 'column',
           background: '#ffffff',
@@ -131,10 +131,11 @@ export default function EmailPreviewModal() {
         }}
       >
         {/* Modal Header */}
-        <div style={{
+        <div className="email-preview-pad" style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          gap: '12px',
           padding: '18px 24px',
           borderBottom: '1px solid var(--border-hairline)',
           background: 'var(--bg-base)'
@@ -223,11 +224,11 @@ export default function EmailPreviewModal() {
           flexDirection: 'column',
           gap: '10px'
         }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
             <div>
               <strong>Sender:</strong> DropBrief Notifications
             </div>
-            <div>
+            <div style={{ wordBreak: 'break-word' }}>
               <strong>Recipient:</strong> {previewEmailProject.clientName} &lt;<span style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>{clientEmail}</span>&gt;
             </div>
           </div>
@@ -492,7 +493,7 @@ export default function EmailPreviewModal() {
         </div>
 
         {/* Modal Action Footer */}
-        <div style={{ 
+        <div className="email-preview-footer" style={{ 
           padding: '16px 24px', 
           borderTop: '1px solid var(--border-hairline)', 
           background: 'var(--bg-base)',

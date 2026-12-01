@@ -665,7 +665,7 @@ export default function WelcomeView({ onOpenCreateModal }) {
             >
               +50MB&nbsp;STORAGE
             </span>{' '}
-            <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+            <span className="ref-slots-wrap" style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
               &amp;{' '}
               <span 
                 className="badge-slots"

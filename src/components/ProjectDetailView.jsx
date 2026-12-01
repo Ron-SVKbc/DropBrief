@@ -390,7 +390,7 @@ export default function ProjectDetailView() {
         {/* ── Main Project Ledger Card ─────────────────────────── */}
         <div className="pdv-hero-card" style={{ borderTop: `6px solid ${isCompleted ? '#10B981' : '#F59E0B'}` }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '20px' }}>
-            <div style={{ flex: '1 1 380px' }}>
+            <div style={{ flex: '1 1 280px', minWidth: 0, maxWidth: '100%' }}>
               <div className="pdv-hero-kicker">
                 <span>DOCKET INSPECTOR // COMMISSION RECORD</span>
               </div>
@@ -482,11 +482,11 @@ export default function ProjectDetailView() {
 
           {/* Private Client Portal Link Console */}
           <div className="pdv-link-console">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: '1 1 280px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: '1 1 200px' }}>
               <div className="pdv-link-icon" aria-hidden="true">
                 <ExternalLink size={17} />
               </div>
-              <div style={{ minWidth: 0 }}>
+              <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.7rem',
@@ -508,7 +508,7 @@ export default function ProjectDetailView() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexShrink: 0 }}>
+            <div className="pdv-link-actions">
               <button
                 id="btn-detail-copy-link"
                 onClick={copyClientLink}
@@ -552,7 +552,7 @@ export default function ProjectDetailView() {
               borderBottom: '1.5px dashed #D8B4FE'
             }}>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
                   <span className="pdv-stamp-badge" style={{ background: '#F5F3FF', color: '#6D28D9', borderColor: '#6D28D9' }}>
                     <RefreshCw size={11} aria-hidden="true" />
                     <span>Ongoing Retainer</span>
@@ -1010,7 +1010,7 @@ export default function ProjectDetailView() {
                       flexWrap: 'wrap',
                       gap: '12px'
                     }}>
-                      <div style={{ flex: 1, minWidth: '240px' }}>
+                      <div style={{ flex: '1 1 220px', minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
                           {/* Status Icon Box */}
                           <div style={{
@@ -1113,13 +1113,13 @@ export default function ProjectDetailView() {
                         </div>
 
                         {item.description && (
-                          <p style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', marginLeft: '42px', marginBottom: '4px', marginTop: '4px', lineHeight: 1.5 }}>
+                          <p className="pdv-item-indent" style={{ fontSize: '0.84rem', color: 'var(--ink-secondary)', marginBottom: '4px', marginTop: '4px', lineHeight: 1.5 }}>
                             {item.description}
                           </p>
                         )}
 
                         {isItemDone && item.completedAt && (
-                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--ink-muted)', marginLeft: '42px', marginTop: '4px' }}>
+                          <div className="pdv-item-indent" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--ink-muted)', marginTop: '4px' }}>
                             SUBMITTED AT: <strong style={{ color: 'var(--ink)' }}>{new Date(item.completedAt).toLocaleString('en-US')}</strong>
                           </div>
                         )}
@@ -1239,7 +1239,7 @@ export default function ProjectDetailView() {
                           </div>
                         ) : (
                           <div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
                               <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--ink-muted)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                                 Text / Information Submitted by Client:
                               </span>
@@ -1264,7 +1264,9 @@ export default function ProjectDetailView() {
                               fontSize: '0.88rem',
                               color: 'var(--ink)',
                               lineHeight: 1.6,
-                              whiteSpace: 'pre-wrap'
+                              whiteSpace: 'pre-wrap',
+                              wordBreak: 'break-word',
+                              overflowWrap: 'anywhere'
                             }}>
                               {typeof item.value === 'string' ? item.value : JSON.stringify(item.value, null, 2)}
                             </div>
@@ -1330,13 +1332,13 @@ export default function ProjectDetailView() {
 
         {/* ── Studio Telemetry Strip Footer ─────────────────────── */}
         <footer className="pdv-studio-footer" role="contentinfo">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ color: 'var(--orange)', fontWeight: 900 }}>⚡</span>
             <span>DROPBRIEF STUDIO INSPECTOR</span>
             <span style={{ opacity: 0.35 }} aria-hidden="true">•</span>
             <span>ZERO PASSWORDS &bull; REALTIME SYNC</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <span>ENCRYPTED AES-256</span>
             <span style={{ opacity: 0.35 }} aria-hidden="true">•</span>
             <span>IRELAND EU STORAGE</span>

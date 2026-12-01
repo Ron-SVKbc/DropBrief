@@ -433,6 +433,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .neo-brutalist-page .ticket-barcode {
@@ -1532,6 +1534,16 @@
   .neo-brutalist-page .container {
     padding: 16px 14px 0;
   }
+  .neo-brutalist-page .hero-kicker-badge {
+    transform: none;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    max-width: 100%;
+  }
+  .neo-brutalist-page .hero-lead {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
   .neo-brutalist-page .hero-actions-row {
     flex-direction: column;
     align-items: stretch;
@@ -1541,6 +1553,14 @@
     justify-content: center;
     text-align: center;
     width: 100%;
+    padding: 14px 20px;
+    font-size: 0.9rem;
+  }
+  .neo-brutalist-page .ticket-perforated-header {
+    padding: 12px 14px;
+  }
+  .neo-brutalist-page .ticket-body {
+    padding: 16px 14px;
   }
   .neo-brutalist-page .ticket-row {
     flex-direction: column;
@@ -1554,6 +1574,7 @@
   .neo-brutalist-page .telemetry-row {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
   .neo-brutalist-page .incident-audit-card {
     padding: 20px 14px;
@@ -1567,9 +1588,28 @@
   .neo-brutalist-page .incident-total-strip {
     flex-direction: column;
     align-items: flex-start;
+    padding: 16px 14px;
+  }
+  .neo-brutalist-page .total-time-badge {
+    font-size: clamp(1.25rem, 5.5vw, 1.8rem);
+    line-height: 1.15;
+  }
+  .neo-brutalist-page .dropbrief-fix-pill {
+    font-size: 0.76rem;
+    padding: 8px 12px;
+    width: 100%;
+    text-align: center;
   }
   .neo-brutalist-page .pricing-card {
     padding: 24px 16px;
+  }
+  .neo-brutalist-page .pricing-card.vip-pro {
+    margin-top: 8px;
+  }
+  .neo-brutalist-page .vip-floating-stamp {
+    right: 12px;
+    font-size: 0.66rem;
+    padding: 4px 10px;
   }
   .neo-brutalist-page .founding-urgent-banner {
     flex-direction: column;
@@ -1582,10 +1622,12 @@
   }
   .neo-brutalist-page .founding-urgent-count {
     text-align: center;
+    white-space: normal;
   }
   .neo-brutalist-page .referral-showcase {
     padding: 22px 14px;
   }
+  .neo-brutalist-page .ref-slots-wrap,
   .neo-brutalist-page .ref-main-title .badge-storage,
   .neo-brutalist-page .ref-main-title .badge-slots {
     white-space: normal !important;

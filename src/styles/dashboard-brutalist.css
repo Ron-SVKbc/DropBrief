@@ -98,7 +98,7 @@
 
 .nb-dashboard-page .dash-title {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  font-size: clamp(1.65rem, 5vw, 3rem);
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -1021,12 +1021,25 @@
   .nb-dashboard-page .dash-filter-console {
     flex-direction: column;
     align-items: stretch;
+    padding: 12px 14px;
   }
   .nb-dashboard-page .dash-search-wrap {
     max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+  .nb-dashboard-page .dash-view-toggle {
+    align-self: flex-start;
   }
   .nb-dashboard-page .dash-header-section {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+  }
+  .nb-dashboard-page .dash-header-actions {
+    width: 100%;
   }
   .nb-dashboard-page .docket-action-footer {
     flex-direction: column;
@@ -1041,6 +1054,10 @@
 }
 
 @media (max-width: 600px) {
+  .nb-dashboard-page .dash-header-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
   .nb-dashboard-page .dash-segmented-filters {
     gap: 6px;
     width: 100%;
@@ -1051,6 +1068,26 @@
     flex: 1 1 calc(50% - 6px);
     text-align: center;
     justify-content: center;
+  }
+  .nb-dashboard-page .dash-view-toggle {
+    width: 100%;
+  }
+  .nb-dashboard-page .view-toggle-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .nb-dashboard-page .docket-perforated-strip {
+    padding: 10px 14px;
+  }
+  .nb-dashboard-page .docket-content-body {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  .nb-dashboard-page .docket-item-pill {
+    max-width: 100%;
+  }
+  .nb-dashboard-page .docket-action-footer {
+    padding: 12px 14px;
   }
   .nb-dashboard-page .docket-footer-left,
   .nb-dashboard-page .docket-footer-right {
@@ -1063,6 +1100,10 @@
     flex: 1 1 calc(50% - 4px);
     justify-content: center;
     text-align: center;
+  }
+  .nb-dashboard-page .docket-footer-right > .docket-delete-btn {
+    flex: 0 0 auto;
+    padding: 6px 10px !important;
   }
 }
 
@@ -1188,6 +1229,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   padding: 8px 0;
   font-size: 0.86rem;
 }
@@ -1254,6 +1297,43 @@
   border: 1.5px solid #FECACA;
   border-radius: 8px;
   padding: 16px;
+}
+
+.account-delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .account-modal-overlay {
+    padding: 10px;
+  }
+  .account-modal-window {
+    max-height: calc(100dvh - 20px);
+    display: flex;
+    flex-direction: column;
+  }
+  .account-modal-header {
+    padding: 14px 16px;
+    flex-shrink: 0;
+  }
+  .account-modal-body {
+    padding: 16px;
+    max-height: none;
+    flex: 1;
+  }
+  .account-delete-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .account-delete-actions > button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 /* ── Create Docket Modal (Atelier Studio Ledger Theme) ───────── */
@@ -1992,11 +2072,20 @@
 }
 
 @media (max-width: 600px) {
+  .create-docket-overlay {
+    padding: 8px;
+  }
+  .create-docket-window {
+    max-height: calc(100dvh - 16px);
+  }
   .create-docket-header {
     padding: 14px 16px;
   }
   .create-docket-body {
     padding: 16px 14px;
+  }
+  .create-limit-wrap {
+    padding: 20px 16px;
   }
   .create-step-head {
     flex-wrap: wrap;
@@ -2006,6 +2095,14 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  .create-specs-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .create-specs-btn {
+    flex: 1;
+    justify-content: center;
+  }
   .create-docket-footer {
     flex-direction: column-reverse;
     align-items: stretch;
@@ -2014,15 +2111,25 @@
   }
   .create-footer-btns {
     width: 100%;
+    flex-wrap: wrap;
   }
   .create-footer-btns button {
-    flex: 1;
+    flex: 1 1 auto;
     justify-content: center;
     text-align: center;
   }
   .create-footer-note {
     justify-content: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 440px) {
+  .create-footer-btns {
+    flex-direction: column-reverse;
+  }
+  .create-footer-btns button {
+    width: 100%;
   }
 }
 

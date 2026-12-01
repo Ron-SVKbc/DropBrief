@@ -282,7 +282,7 @@ export default function CreateProjectModal({ isOpen, onClose }) {
 
             {/* Referral Link & Copy Card */}
             <div className="create-referral-box">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
                 <span style={{
                   fontFamily: 'var(--font-mono, monospace)',
                   fontSize: '0.72rem',

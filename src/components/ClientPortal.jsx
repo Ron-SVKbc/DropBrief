@@ -906,7 +906,7 @@ export default function ClientPortal() {
               <Lock size={15} color="#111111" />
               <span><strong>Client Portal Preview (Read-only mode):</strong> You are previewing the client view. Uploading files and text is reserved for the client.</span>
             </span>
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
               <button 
                 id="btn-back-to-project-detail"
                 onClick={() => openProjectDetail(project.slug)} 
@@ -938,7 +938,7 @@ export default function ClientPortal() {
             <span className="cp-manifest-barcode">
               ||| |||| || ||||| |||| #DB-{project.slug ? project.slug.slice(0, 8).toUpperCase() : 'INTAKE'}
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span className="cp-manifest-kicker">
                 <Sparkles size={11} aria-hidden="true" />
                 <span>CLIENT PORTAL • ZERO REGISTRATION</span>
@@ -974,7 +974,7 @@ export default function ClientPortal() {
 
           {/* Main Title Row */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '20px' }}>
-            <div style={{ flex: '1 1 360px' }}>
+            <div style={{ flex: '1 1 260px', minWidth: 0, maxWidth: '100%' }}>
               <h1 className="cp-manifest-title">
                 {project.title}
               </h1>
@@ -1151,12 +1151,12 @@ export default function ClientPortal() {
                 
                 {/* Item Head */}
                 <div className="cp-item-head">
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', minWidth: 0, flex: '1 1 200px' }}>
                     <div className="cp-item-number-box">
                       {isDone ? <Check size={18} strokeWidth={3} /> : String(index + 1).padStart(2, '0')}
                     </div>
 
-                    <div>
+                    <div style={{ minWidth: 0, flex: 1 }}>
                       <h3 className="cp-item-title">
                         {item.title}
                       </h3>
@@ -1401,7 +1401,7 @@ export default function ClientPortal() {
                                 </strong>
                               </div>
 
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                                 <input 
                                   id={`file-input-unified-${item.id}`}
                                   type="file" 
@@ -1465,7 +1465,7 @@ export default function ClientPortal() {
 
                                 return (
                                   <div key={f.id || idx} className="cp-file-row">
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
                                       {/* Thumbnail */}
                                       {isImg && f.url ? (
                                         <a
@@ -1568,7 +1568,7 @@ export default function ClientPortal() {
                                     className="cp-file-row"
                                     style={{ background: '#FFFBEB', borderColor: '#F59E0B' }}
                                   >
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
                                       {/* Thumbnail */}
                                       {isImg && previewUrl ? (
                                         <img 
@@ -1775,7 +1775,7 @@ export default function ClientPortal() {
                         )
                       ) : (
                         <div className="cp-submitted-text-box">
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
                             <span style={{
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.78rem',
@@ -1801,6 +1801,8 @@ export default function ClientPortal() {
                             fontSize: '0.92rem',
                             color: 'var(--ink-primary)',
                             whiteSpace: 'pre-wrap',
+                            wordBreak: 'break-word',
+                            overflowWrap: 'anywhere',
                             lineHeight: 1.55,
                             margin: 0
                           }}>
@@ -2058,7 +2060,7 @@ export default function ClientPortal() {
             <span>
               Files are stored temporarily and delivered exclusively to your creative lead.
             </span>
-            <div style={{ display: 'flex', gap: '14px' }}>
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={() => openLegalModal('tos')}

@@ -84,6 +84,20 @@
   gap: 8px;
   flex-wrap: wrap;
   order: 2;
+  position: relative;
+}
+
+.db-nav-dropdown-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.db-nav-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .db-nav-tab {
@@ -243,19 +257,31 @@
   .db-nav-actions {
     order: 2;
     gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .db-nav-actions-group {
+    gap: 6px;
   }
 
   .db-nav-switcher {
     order: 3;
     width: 100%;
     gap: 6px;
+    flex-wrap: nowrap;
   }
 
-  .db-nav-tab {
+  .db-nav-switcher .db-nav-tab {
     flex: 1;
+    min-width: 0;
     justify-content: center;
     padding: 7px 10px;
     font-size: 0.75rem;
+  }
+
+  .db-nav-actions .db-nav-tab {
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
 
   .db-nav-new-btn {
@@ -266,22 +292,31 @@
   .db-nav-user-pill {
     padding: 4px 8px 4px 6px;
     font-size: 0.76rem;
+    gap: 6px;
+  }
+
+  .db-nav-dropdown-wrap {
+    position: static;
   }
 
   .db-nav-dropdown-menu {
-    position: fixed;
-    top: 96px;
-    left: 12px;
-    right: 12px;
-    width: auto;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    width: 100%;
     max-width: none;
-    box-shadow: 6px 6px 0 #111111;
+    box-shadow: 5px 5px 0 #111111;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .db-nav-brand-kicker {
     display: none;
+  }
+
+  .db-nav-auth-badge {
+    display: none !important;
   }
 
   .db-nav-new-text {
@@ -291,10 +326,29 @@
   .db-nav-new-btn {
     padding: 7px 9px;
   }
+}
 
-  .db-nav-tab {
+@media (max-width: 480px) {
+  .db-nav-status-badge {
+    display: none !important;
+  }
+
+  .db-nav-actions {
+    gap: 5px;
+  }
+
+  .db-nav-actions-group {
+    gap: 5px;
+  }
+
+  .db-nav-switcher .db-nav-tab {
     font-size: 0.72rem;
     padding: 6px 6px;
+  }
+
+  .db-nav-actions .db-nav-tab {
+    font-size: 0.7rem;
+    padding: 6px 8px;
   }
 
   .db-nav-gdpr-btn span {
@@ -306,7 +360,7 @@
   }
 
   .db-nav-user-pill strong {
-    max-width: 80px;
+    max-width: 78px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -315,16 +369,24 @@
 
 @media (max-width: 380px) {
   .db-nav-logo-stamp {
-    font-size: 0.82rem;
-    padding: 3px 6px;
+    font-size: 0.8rem;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .db-nav-user-pill {
+    padding: 3px 6px 3px 4px;
     gap: 4px;
   }
   .db-nav-user-pill strong {
-    max-width: 55px;
+    max-width: 56px;
+    font-size: 0.72rem;
   }
-  .db-nav-tab {
-    font-size: 0.68rem;
-    padding: 5px 4px;
+  .db-nav-settings-icon {
+    display: none !important;
+  }
+  .db-nav-switcher .db-nav-tab {
+    font-size: 0.67rem;
+    padding: 6px 5px;
     gap: 4px;
   }
 }

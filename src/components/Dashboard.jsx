@@ -958,10 +958,10 @@ export default function Dashboard({ onOpenCreateModal }) {
                         </h2>
 
                         <div className="docket-client-details">
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                            <User size={13} aria-hidden="true" />
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap', minWidth: 0, maxWidth: '100%' }}>
+                            <User size={13} aria-hidden="true" style={{ flexShrink: 0 }} />
                             <strong style={{ color: 'var(--ink)' }}>{proj.clientName}</strong>
-                            <span>({proj.clientEmail})</span>
+                            <span style={{ wordBreak: 'break-word' }}>({proj.clientEmail})</span>
                           </span>
 
                           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
@@ -1155,7 +1155,7 @@ export default function Dashboard({ onOpenCreateModal }) {
                           }
                         }}
                         aria-label={`Delete project docket ${proj.title}`}
-                        className="btn-tactile-sm"
+                        className="btn-tactile-sm docket-delete-btn"
                         style={{ background: '#FFFFFF', color: 'var(--red)', padding: '6px 8px' }}
                         title="Delete project docket"
                       >
@@ -1173,13 +1173,13 @@ export default function Dashboard({ onOpenCreateModal }) {
 
         {/* ── Studio Telemetry Strip Footer ─────────────────────── */}
         <footer className="dash-studio-footer" role="contentinfo">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ color: 'var(--orange)', fontWeight: 900 }}>⚡</span>
             <span>DROPBRIEF STUDIO DESK</span>
             <span style={{ opacity: 0.35 }} aria-hidden="true">•</span>
             <span>ZERO PASSWORDS &bull; ZERO CLIENT LOGINS</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <span>ENCRYPTED AES-256</span>
             <span style={{ opacity: 0.35 }} aria-hidden="true">•</span>
             <span>IRELAND EU STORAGE</span>

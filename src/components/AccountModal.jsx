@@ -250,7 +250,7 @@ export default function AccountModal() {
                     <Mail size={14} color="var(--amber-dark)" />
                     Email Address:
                   </span>
-                  <span className="account-field-val" style={{ fontFamily: currentFreelancer.email ? 'var(--font-mono)' : 'inherit', fontSize: '0.84rem' }}>
+                  <span className="account-field-val" style={{ fontFamily: currentFreelancer.email ? 'var(--font-mono)' : 'inherit', fontSize: '0.84rem', wordBreak: 'break-all' }}>
                     {currentFreelancer.email || 'Not set (PIN only)'}
                   </span>
                 </div>
@@ -361,7 +361,7 @@ export default function AccountModal() {
 
               {/* GDPR Compliance & Legal Center Box */}
               <div className="account-gdpr-box">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <ShieldCheck size={18} color="var(--emerald-dark)" style={{ flexShrink: 0 }} />
                     <div>
@@ -592,12 +592,7 @@ export default function AccountModal() {
               </div>
 
               {/* Action Buttons */}
-              <div style={{
-                display: 'flex',
-                justifyContent: 'flex-end',
-                alignItems: 'center',
-                gap: '10px'
-              }}>
+              <div className="account-delete-actions">
                 <button
                   type="button"
                   onClick={() => {

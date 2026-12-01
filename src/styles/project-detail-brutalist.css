@@ -271,6 +271,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .pdv-meta-chip.is-clickable {
@@ -303,12 +306,58 @@
   gap: 14px;
 }
 
+.pdv-link-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.pdv-item-indent {
+  margin-left: 42px;
+}
+
 @media (max-width: 600px) {
+  .pdv-container {
+    padding: 16px 14px 0;
+  }
+  .pdv-hero-card {
+    padding: 18px 16px;
+  }
+  .pdv-ongoing-hub {
+    padding: 16px 14px;
+  }
+  .pdv-item-card {
+    padding: 16px 14px;
+  }
+  .pdv-item-indent {
+    margin-left: 0;
+  }
   .pdv-link-console {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
     padding: 12px 14px;
+  }
+  .pdv-link-actions {
+    width: 100%;
+  }
+  .pdv-link-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .pdv-modal-overlay {
+    padding: 10px;
+  }
+  .pdv-modal-window {
+    max-height: calc(100dvh - 20px);
+  }
+  .pdv-modal-header {
+    padding: 14px 16px;
+  }
+  .pdv-modal-body {
+    padding: 16px;
   }
 }
 

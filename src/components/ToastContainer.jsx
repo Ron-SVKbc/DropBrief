@@ -14,14 +14,14 @@ export default function ToastContainer() {
       aria-label="System notifications"
       style={{
         position: 'fixed',
-        bottom: '24px',
-        right: '24px',
+        bottom: '16px',
+        right: '16px',
         zIndex: 200,
         display: 'flex',
         flexDirection: 'column',
         gap: '10px',
         maxWidth: '400px',
-        width: '100%',
+        width: 'calc(100vw - 32px)',
         pointerEvents: 'none'
       }}
     >
